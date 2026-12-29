@@ -127,6 +127,8 @@ data class IntRectCompat(
 
     /** Whether `other` has a nonzero area of overlap with this rectangle. */
     fun overlaps(other: IntRectCompat): Boolean {
+        if (isEmpty || other.isEmpty)
+            return false
         if (right <= other.left || other.right <= left)
             return false
         if (bottom <= other.top || other.bottom <= top)

@@ -24,6 +24,19 @@ import kotlin.test.assertTrue
 class RectCompatTest {
 
     @Test
+    fun testOverlaps() {
+        val outer = RectCompat(0f, 0f, 10f, 10f)
+        val inner = RectCompat(2f, 2f, 8f, 8f)
+        assertTrue(outer.overlaps(inner))
+        assertFalse(outer.overlaps(RectCompat(10f, 2f, 12f, 8f)))
+
+        for (empty in listOf(RectCompat(5f, 2f, 5f, 8f), RectCompat(2f, 7f, 8f, 3f))) {
+            assertFalse(outer.overlaps(empty))
+            assertFalse(empty.overlaps(outer))
+        }
+    }
+
+    @Test
     fun testToShortString() {
         assertEquals(
             "[10.34x9.77,600.32x500.91]",

@@ -22,6 +22,19 @@ import kotlin.test.assertTrue
 class IntRectCompatTest {
 
     @Test
+    fun testOverlaps() {
+        val outer = IntRectCompat(0, 0, 10, 10)
+        val inner = IntRectCompat(2, 2, 8, 8)
+        assertTrue(outer.overlaps(inner))
+        assertFalse(outer.overlaps(IntRectCompat(10, 2, 12, 8)))
+
+        for (empty in listOf(IntRectCompat(5, 2, 5, 8), IntRectCompat(2, 7, 8, 3))) {
+            assertFalse(outer.overlaps(empty))
+            assertFalse(empty.overlaps(outer))
+        }
+    }
+
+    @Test
     fun testToShortString() {
         assertEquals("[10x9,600x500]", IntRectCompat(10, 9, 600, 500).toShortString())
         assertEquals("[9x10,500x600]", IntRectCompat(9, 10, 500, 600).toShortString())
